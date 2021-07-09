@@ -1,5 +1,7 @@
 # Regression tests:
 
+https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=462450444&format=image
+
 ### 5.3 - 5.0 
 `ELO   | 49.07 +- 4.82 (95%) 
 CONF  | 10.0+0.10s Threads=1 Hash=16MB
