@@ -1,7 +1,7 @@
 # Regression tests:
 ![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=462450444&format=image)
 
-
+We run 20k stc games for all regression tests after 5.5. 
 
 ### 5.5 - 5.0
 `ELO   | 58.50 +- 4.83 (95%)
