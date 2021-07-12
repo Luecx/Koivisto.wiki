@@ -1,1 +1,1 @@
-Welcome to the Koivisto wiki!
+[Regression tests](https://github.com/Luecx/Koivisto/wiki/Regression-tests)
