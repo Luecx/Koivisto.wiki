@@ -6,6 +6,11 @@
 
 We run 20k stc games for all regression tests after 5.5. 
 
+### 5.14 - 5.0
+`ELO   | 199.07 +- 7.17 (95%)
+CONF  | 10.0+0.10s Threads=1 Hash=16MB
+GAMES | N: 6216 W: 3568 L: 351 D: 2297`
+
 ### 5.13 - 5.0
 `ELO   | 88.83 +- 3.46 (95%)
 CONF  | 10.0+0.10s Threads=1 Hash=16MB
