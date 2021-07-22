@@ -1,6 +1,13 @@
 # Regression tests:
 
 ------
+
+## Koivisto Dev vs 6.0
+### 6.1 - 6.0
+`ELO   | 2.92 +- 2.70 (95%)
+CONF  | 10.0+0.10s Threads=1 Hash=16MB
+GAMES | N: 20000 W: 3247 L: 3079 D: 13674`
+
 ## Koivisto Dev vs 5.0
 ![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=462450444&format=image)
 
