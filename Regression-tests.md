@@ -5,6 +5,11 @@
 
 ## Koivisto Dev vs 6.0
 
+### 6.4 - 6.0
+`ELO   | 10.93 +- 2.72 (95%)
+CONF  | 10.0+0.10s Threads=1 Hash=16MB
+GAMES | N: 20000 W: 3510 L: 2881 D: 13609`
+
 ### 6.3 - 6.0
 `ELO   | 5.06 +- 2.68 (95%)
 CONF  | 10.0+0.10s Threads=1 Hash=16MB
