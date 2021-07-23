@@ -1,4 +1,5 @@
 # Regression tests:
+* We run 20k stc games for all regression tests after 5.5. 
 
 ------
 
@@ -16,8 +17,6 @@ GAMES | N: 20000 W: 3247 L: 3079 D: 13674`
 
 ## Koivisto Dev vs 5.0
 ![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=462450444&format=image)
-
-We run 20k stc games for all regression tests after 5.5. 
 
 ### 5.14 - 5.0
 `ELO   | 199.07 +- 7.17 (95%)
