@@ -7,6 +7,11 @@
 
 ![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=78648915&format=image)
 
+### 6.14 - 6.0
+`ELO   | 38.16 +- 2.76 (95%)
+CONF  | 10.0+0.10s Threads=1 Hash=16MB
+GAMES | N: 20000 W: 4426 L: 2238 D: 13336`
+
 ### 6.8 - 6.0
 `ELO   | 24.57 +- 2.73 (95%)
 CONF  | 10.0+0.10s Threads=1 Hash=16MB
