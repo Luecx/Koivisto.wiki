@@ -4,8 +4,11 @@
 ------
 
 ## Koivisto Dev vs 6.0
-*Note that the chart is not up to date.
-![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=78648915&format=image)
+
+### 6.28 - 6.0
+`ELO   | 101.97 +- 3.11 (95%)
+CONF  | 8.0+0.08s Threads=1 Hash=8MB
+GAMES | N: 20000 W: 7174 L: 1467 D: 11359`
 
 ### 6.26 - 6.0
 `ELO   | 95.97 +- 3.10 (95%)
