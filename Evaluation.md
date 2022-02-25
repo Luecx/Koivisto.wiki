@@ -1,6 +1,73 @@
-The evaluation function of Koivisto makes use of a neural network. As of Koivisto 5.9, we use a neural network with 2 layers. The first layer has `12x64` inputs coresponding to a `piece,square` combination. The second layer consists of 512 neurons with ReLU activations. The outputs of those 512 neurons are summed up into the output neuron which does not apply any activation function.
+The evaluation function of Koivisto makes use of a neural network. As of Koivisto 5.9, we use a neural network with 2 layers. The architecture has changed from time to time. As of Koivisto 7.11, we employ a king-relative half-network style. It consists of two layers where the input layer shares weights and evaluates the board from both point of views. Both activations from the first layer are concatenated based on the side to move. This is followed by a simple dense Layer which results in the centipawn evaluation of the given position.
+
+A schematic image of the evaluation is shown:
+
+![NetworkArch](https://user-images.githubusercontent.com/34272583/155815627-933771ed-3e79-4c94-9520-c008eecdc827.svg)
+
+Each step of the network is explained in detail below.
+
+
 
 # Input mapping
+In order to have the network understand a temp-bonus, it is required to mirror the board for blacks pieces. A basic understanding of the tempo can be achieved by having two dense layers wich use the same weights but look at the board from different sides (mirror one side). This will result in the half-architecture where the upper "half" is a dense layer of what the white player can see whereas the lower "half" is the board from blacks perspective.
+
+Koivisto uses 12288 inputs per side. This equals `16 x 768`. 768 coresponds to `12 x 64` which is required to have a single input for one piece on a specific square on the board. The point of doing this 16 times is that we choose a different subset of inputs based on where our own king stands. Basically the 12288 inputs of one side can be broken down into 16 chunks where there is always a single chunk choosen based on where the king is. In order to avoid overfitting during training, the chunks are placed the following:
+
+![grafik](https://user-images.githubusercontent.com/34272583/155816185-08007b0d-7350-49f3-af97-9df4a533f580.png)
+
+where the chunks are mirrored vertically. This allows the network to get a good feeling for king-safety and piece-king relations when the king is near its base rank. If the king decides to move up the board at some point, some generalization will happen. 
+
+The entire indexing for a given piece on a certain square viewed from a specific side looks like this:
+
+```c++
+int nn::Evaluator::index(bb::PieceType pieceType,
+                         bb::Color pieceColor,
+                         bb::Square square,
+                         bb::Color view,
+                         bb::Square kingSquare) {
+
+    constexpr int pieceTypeFactor  = 64;
+    constexpr int pieceColorFactor = 64 * 6;
+    constexpr int kingSquareFactor = 64 * 6 * 2;
+
+    const bool    kingSide         = fileIndex(kingSquare) > 3;
+    const int     ksIndex          = kingSquareIndex(kingSquare, view);
+    Square        relativeSquare   = view == WHITE ? square : mirrorVertically(square);
+
+    if (kingSide) {
+        relativeSquare = mirrorHorizontally(relativeSquare);
+    }
+
+    return relativeSquare
+           + pieceType * pieceTypeFactor
+           + (pieceColor == view) * pieceColorFactor
+           + ksIndex * kingSquareFactor;
+
+}
+
+int nn::Evaluator::kingSquareIndex(bb::Square relativeKingSquare, bb::Color kingColor) {
+    // return zero if there is no king on the board yet ->
+    // requires manual reset
+    if (relativeKingSquare > 63) return 0;
+
+    constexpr int indices[N_SQUARES]{
+             0,  1,  2,  3,  3,  2,  1,  0,
+             4,  5,  6,  7,  7,  6,  5,  4,
+             8,  9, 10, 11, 11, 10,  9,  8,
+             8,  9, 10, 11, 11, 10,  9,  8,
+            12, 12, 13, 13, 13, 13, 12, 12,
+            12, 12, 13, 13, 13, 13, 12, 12,
+            14, 14, 15, 15, 15, 15, 14, 14,
+            14, 14, 15, 15, 15, 15, 14, 14,
+    };
+
+    if (kingColor == BLACK) {
+        relativeKingSquare = mirrorVertically(relativeKingSquare);
+    }
+    return indices[relativeKingSquare];
+}
+```
+
 The inputs are mapped to the `12x64` using a relative, side-to-move approach. 
 The function to compute the input index for a piece given its type [Pawn -> King], its color [White, Black], the square and which side has to move looks like this:
 
