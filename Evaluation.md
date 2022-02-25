@@ -68,23 +68,6 @@ int nn::Evaluator::kingSquareIndex(bb::Square relativeKingSquare, bb::Color king
 }
 ```
 
-The inputs are mapped to the `12x64` using a relative, side-to-move approach. 
-The function to compute the input index for a piece given its type [Pawn -> King], its color [White, Black], the square and which side has to move looks like this:
-
-```
-int  nn::Evaluator::index(bb::PieceType pieceType, bb::Color pieceColor, bb::Square square, bb::Color activePlayer) {
-    
-    constexpr int pieceTypeFactor  = 64;
-    constexpr int pieceColorFactor = 64 * 6;
-
-    const Square relativeSquare = activePlayer == WHITE ? square: mirrorSquare(square);
-    
-    return relativeSquare + pieceType * pieceTypeFactor + (pieceColor == activePlayer) * pieceColorFactor;
-}
-```
-
-Incase of black having to move, it mirrors the square. Furthermore it ensure that the opponents pieces will always be stored inside the lower `6x64` inputs and the upper half contains the pieces of the side to move.
-
 # Updating
 Since the hidden activation depends on the side to move, we keep track of two accumulators at a time. With every move, we update both accumulators. Final evaluation only requires the computation of the last layer instead of all layers inside the network. For setting/unsetting a piece on the board, we use the following function:
 
