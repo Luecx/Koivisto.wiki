@@ -7,6 +7,11 @@
 ## Koivisto Dev vs 7.0
 
 ### 7.16 - 7.0
+`ELO   | 124.34 +- 3.13 (95%)
+CONF  | 8.0+0.08s Threads=1 Hash=8MB
+GAMES | N: 20000 W: 7889 L: 1022 D: 11089`
+
+### 7.16 - 7.0
 `ELO   | 120.20 +- 3.11 (95%)
 CONF  | 8.0+0.08s Threads=1 Hash=8MB
 GAMES | N: 20000 W: 7730 L: 1074 D: 11196`
