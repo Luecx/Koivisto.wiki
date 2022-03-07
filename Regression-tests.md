@@ -99,7 +99,6 @@ CONF  | 10.0+0.10s Threads=1 Hash=16MB
 GAMES | N: 20000 W: 3247 L: 3079 D: 13674`
 
 ## Koivisto Dev vs 5.0
-![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHeKy2c-e1wALUFvRw32Fkyc1ELGYFhaqct3fDdtqzM0U4bnnDQ8V3PQCDwt_Z5fonCkHLPCuxpb9/pubchart?oid=462450444&format=image)
 
 ### 5.14 - 5.0
 `ELO   | 199.07 +- 7.17 (95%)
