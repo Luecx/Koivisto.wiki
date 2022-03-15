@@ -9,6 +9,7 @@ Each step of the network is explained in detail below.
 
 
 # Input mapping
+
 In order to have the network understand a temp-bonus, it is required to mirror the board for blacks pieces. A basic understanding of the tempo can be achieved by having two dense layers wich use the same weights but look at the board from different sides (mirror one side). This will result in the half-architecture where the upper "half" is a dense layer of what the white player can see whereas the lower "half" is the board from blacks perspective.
 
 Koivisto uses 12288 inputs per side. This equals `16 x 768`. 768 coresponds to `12 x 64` which is required to have a single input for one piece on a specific square on the board. The point of doing this 16 times is that we choose a different subset of inputs based on where our own king stands. Basically the 12288 inputs of one side can be broken down into 16 chunks where there is always a single chunk choosen based on where the king is. In order to avoid overfitting during training, the chunks are placed the following:
@@ -16,6 +17,8 @@ Koivisto uses 12288 inputs per side. This equals `16 x 768`. 768 coresponds to `
 ![grafik](https://user-images.githubusercontent.com/34272583/155816185-08007b0d-7350-49f3-af97-9df4a533f580.png)
 
 where the chunks are mirrored vertically. This allows the network to get a good feeling for king-safety and piece-king relations when the king is near its base rank. If the king decides to move up the board at some point, some generalization will happen. 
+
+It's also worth mentioning that the author of ScorpioNN, Daniel Shawul had independently come up with a similar idea for his engine. He nicely pointed this out in TCEC chat and we felt the need to mention it. The origin of the mirror technique has existed in Koivisto since early stages of hand-crafted evaluation.
 
 The entire indexing for a given piece on a certain square viewed from a specific side looks like this:
 
