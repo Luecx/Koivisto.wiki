@@ -1,5 +1,5 @@
 # Regression tests:
-* We run 20k stc games for all regression tests after 5.5. 
+* We run 20k stc games for all regression tests after 5.5. All tests using 4moves_noob.epd
 
 ------
 
