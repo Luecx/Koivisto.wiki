@@ -5,6 +5,11 @@
 
 ## Koivisto Dev vs 8.0
 
+### 8.10 - 8.0
+`ELO   | 47.30 +- 2.71 (95%)
+CONF  | 8.0+0.08s Threads=1 Hash=8MB
+GAMES | N: 20000 W: 4597 L: 1891 D: 13512`
+
 ### 8.5 - 8.0
 `ELO   | 9.42 +- 2.34 (95%)
 CONF  | 8.0+0.08s Threads=1 Hash=8MB
